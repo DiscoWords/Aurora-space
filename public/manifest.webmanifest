@@ -1,0 +1,13 @@
+{
+  "name": "Aurora — Personal Space",
+  "short_name": "Aurora",
+  "description": "A calm personal space for tasks, notes, and planning.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161832",
+  "theme_color": "#6d7bff",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

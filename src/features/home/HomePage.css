@@ -1,0 +1,66 @@
+.home-page__greeting {
+  padding: calc(var(--space-6) + env(safe-area-inset-top, 0px)) 4px var(--space-6);
+}
+.home-page__date {
+  font-size: 13.5px;
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.home-page__hello {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+}
+.home-page__message {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+.home-page__quick-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.home-page__quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 6px;
+  border-radius: var(--radius-lg);
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.home-page__section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.home-page__section-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+.home-page__progress {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+  padding-right: 4px;
+}
+
+.home-page__stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 14px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}

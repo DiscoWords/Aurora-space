@@ -1,0 +1,48 @@
+.tasks-page__summary {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+.tasks-page__filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+  scrollbar-width: none;
+}
+.tasks-page__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.tasks-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.task-section__label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-tertiary);
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.task-section__card {
+  border-radius: var(--radius-lg);
+  padding: 4px 14px;
+}
+
+.task-section__toggle {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding: 4px;
+  margin-bottom: 10px;
+}

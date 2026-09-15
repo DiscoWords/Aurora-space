@@ -1,0 +1,30 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 24px;
+  color: var(--color-text-secondary);
+}
+.empty-state__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-2);
+  border: 1px solid var(--glass-border-soft);
+  margin-bottom: 14px;
+  color: var(--color-text-secondary);
+}
+.empty-state__title {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.empty-state__hint {
+  font-size: 13.5px;
+  margin-top: 4px;
+  max-width: 280px;
+}
