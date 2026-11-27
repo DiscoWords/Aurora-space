@@ -125,7 +125,9 @@ export function HomePage({ onOpenSearch }: { onOpenSearch: () => void }) {
 function QuickAction({ icon: Icon, label, onClick }: { icon: any; label: string; onClick: () => void }) {
   return (
     <button className="glass glass--2 home-page__quick-action" onClick={onClick}>
-      <Icon size={19} strokeWidth={1.8} />
+      <span className="home-page__quick-icon">
+        <Icon size={19} strokeWidth={1.8} />
+      </span>
       <span>{label}</span>
     </button>
   );

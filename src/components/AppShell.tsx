@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '@/store/useStore';
 import { GradientBackground } from './GradientBackground';
@@ -53,7 +52,6 @@ export function AppShell() {
       <GradientBackground />
       <div className="app-scroll">
         <div className="container" style={{ paddingBottom: 140 }}>
-          <AnimatePresence mode="wait" initial={false}>
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<PageTransition><HomePage onOpenSearch={() => setSearchOpen(true)} /></PageTransition>} />
               <Route path="/tasks" element={<PageTransition><TasksPage /></PageTransition>} />
@@ -65,7 +63,6 @@ export function AppShell() {
               <Route path="/settings" element={<PageTransition><SettingsPage onShowShortcuts={() => setShortcutsOpen(true)} /></PageTransition>} />
               <Route path="*" element={<PageTransition><HomePage onOpenSearch={() => setSearchOpen(true)} /></PageTransition>} />
             </Routes>
-          </AnimatePresence>
         </div>
       </div>
 

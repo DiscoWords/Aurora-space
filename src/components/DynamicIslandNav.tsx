@@ -55,6 +55,7 @@ export function DynamicIslandNav({ onOpenSearch }: DynamicIslandNavProps) {
       <div className="dyn-anchor">
         <motion.div
           layout
+          style={{ borderRadius: 30 }}
           className={`glass glass--4 dyn-island ${expanded ? 'dyn-island--expanded' : ''}`}
           transition={{ type: 'spring', damping: 26, stiffness: 300 }}
           onClick={() => !expanded && setExpanded(true)}

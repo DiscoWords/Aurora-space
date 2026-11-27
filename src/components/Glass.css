@@ -6,26 +6,18 @@
 
 .glass--1 {
   background: var(--glass-1);
-  backdrop-filter: blur(calc(var(--blur-amount) * 0.5)) saturate(140%);
-  -webkit-backdrop-filter: blur(calc(var(--blur-amount) * 0.5)) saturate(140%);
 }
 .glass--2 {
   background: var(--glass-2);
-  backdrop-filter: blur(var(--blur-amount)) saturate(150%);
-  -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(150%);
   border-color: var(--glass-border-soft);
 }
 .glass--3 {
   background: var(--glass-3);
-  backdrop-filter: blur(calc(var(--blur-amount) * 1.15)) saturate(160%);
-  -webkit-backdrop-filter: blur(calc(var(--blur-amount) * 1.15)) saturate(160%);
   border-color: var(--glass-border);
   box-shadow: var(--shadow-elevated);
 }
 .glass--4 {
   background: var(--glass-4);
-  backdrop-filter: blur(calc(var(--blur-amount) * 1.4)) saturate(170%);
-  -webkit-backdrop-filter: blur(calc(var(--blur-amount) * 1.4)) saturate(170%);
   border-color: var(--glass-border);
   box-shadow: var(--shadow-elevated);
 }
@@ -51,6 +43,7 @@
   transition: transform var(--dur-micro) var(--ease-standard), filter var(--dur-micro) var(--ease-standard), background var(--dur-micro);
   background: var(--glass-2);
   color: var(--color-text-primary);
+  touch-action: manipulation;
 }
 .glass-button:hover {
   filter: brightness(1.05);
@@ -59,9 +52,10 @@
   transform: scale(0.97);
 }
 .glass-button--primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  background: linear-gradient(135deg, #ff8a5c, var(--accent));
   color: white;
   border-color: transparent;
+  box-shadow: 0 8px 20px rgba(229, 83, 45, 0.28);
 }
 .glass-button--primary:hover {
   filter: brightness(1.08);

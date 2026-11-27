@@ -8,10 +8,12 @@
   margin-bottom: 6px;
 }
 .home-page__hello {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.4px;
-  margin-bottom: 6px;
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.6px;
+  margin-bottom: 10px;
 }
 .home-page__message {
   font-size: 15px;
@@ -29,9 +31,9 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 16px 6px;
+  padding: 14px 6px;
   border-radius: var(--radius-lg);
-  border: none;
+  border: 1px solid var(--glass-border-soft);
   font-size: 12px;
   font-weight: 500;
   color: var(--color-text-primary);
@@ -43,9 +45,10 @@
   justify-content: space-between;
 }
 .home-page__section-title {
-  font-size: 17px;
-  font-weight: 600;
-  margin-bottom: 10px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 12px;
   padding-left: 4px;
 }
 .home-page__progress {
@@ -63,4 +66,15 @@
   border-radius: var(--radius-pill);
   font-size: 13px;
   color: var(--color-text-secondary);
+}
+
+.home-page__quick-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: linear-gradient(135deg, rgba(255, 138, 92, 0.22), rgba(255, 143, 163, 0.16));
 }

@@ -3,8 +3,6 @@
   inset: 0;
   z-index: 400;
   background: var(--veil);
-  backdrop-filter: blur(var(--blur-amount));
-  -webkit-backdrop-filter: blur(var(--blur-amount));
 }
 
 .dyn-anchor {
@@ -41,7 +39,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(109, 107, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(229, 83, 45, 0.2);
 }
 
 .dyn-island__active-label {
@@ -115,9 +113,9 @@
 }
 
 .dyn-island__item--active {
-  background: linear-gradient(135deg, rgba(109, 107, 255, 0.22), rgba(255, 154, 209, 0.16));
+  background: linear-gradient(135deg, rgba(255, 138, 92, 0.28), rgba(255, 143, 163, 0.18));
   color: var(--color-text-primary);
-  border-color: rgba(109, 107, 255, 0.25);
+  border-color: rgba(229, 83, 45, 0.25);
 }
 
 .dyn-island__item:active {

@@ -5,7 +5,8 @@
   padding: calc(var(--space-6) + env(safe-area-inset-top, 0px)) 0 var(--space-4);
 }
 .topbar__title {
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.4px;
 }

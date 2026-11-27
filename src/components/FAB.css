@@ -9,8 +9,9 @@
   align-items: center;
   justify-content: center;
   color: white;
-  background: linear-gradient(140deg, var(--accent), var(--accent-strong));
+  background: linear-gradient(140deg, #ff8a5c, var(--accent));
   border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 28px rgba(229, 83, 45, 0.38);
   z-index: 300;
 }
 

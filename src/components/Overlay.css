@@ -8,8 +8,6 @@
   position: absolute;
   inset: 0;
   background: var(--veil);
-  backdrop-filter: blur(calc(var(--blur-amount) * 0.8));
-  -webkit-backdrop-filter: blur(calc(var(--blur-amount) * 0.8));
 }
 
 .overlay-center {

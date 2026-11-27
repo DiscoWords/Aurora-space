@@ -16,15 +16,21 @@ body {
   color: var(--color-text-primary);
   overscroll-behavior-y: none;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
 }
 
 h1, h2, h3, h4, p {
   margin: 0;
+}
+
+button, a, [role='button'] {
+  touch-action: manipulation;
 }
 
 button {
@@ -84,8 +90,10 @@ a {
 
 .app-scroll {
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
-  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 .container {

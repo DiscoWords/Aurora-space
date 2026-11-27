@@ -18,7 +18,6 @@ export function TaskItem({ task, onEdit }: { task: Task; onEdit: (task: Task) =>
 
   return (
     <motion.div
-      layout
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, height: 0, marginBottom: 0 }}

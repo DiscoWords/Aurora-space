@@ -50,7 +50,6 @@ export function CategoriesPage() {
               return (
                 <motion.div
                   key={cat.id}
-                  layout
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}

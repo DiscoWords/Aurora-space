@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aurora-cache-v1';
+const CACHE_NAME = 'aurora-cache-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -17,23 +17,33 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            try {
-              cache.put(event.request, copy);
-            } catch (e) {
-              /* ignore */
-            }
-          });
-          return response;
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  // Pages: network-first so new deploys show up; fall back to cache offline.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
+          return res;
         })
-        .catch(() => cached);
-    })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  // Hashed assets: cache-first.
+  event.respondWith(
+    caches.match(req).then(
+      (cached) =>
+        cached ||
+        fetch(req).then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          return res;
+        })
+    )
   );
 });
