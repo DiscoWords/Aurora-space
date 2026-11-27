@@ -94,6 +94,8 @@ a {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
+  position: relative;
+  z-index: 1;
 }
 
 .container {
