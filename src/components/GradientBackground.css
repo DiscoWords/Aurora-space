@@ -1,27 +1,66 @@
-.gradient-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  background: #fbf1e8;
-  pointer-events: none;
-}
-
-[data-theme='dark'] .gradient-bg {
-  background: #170f0d;
-}
-
-/* One static layer of soft radial gradients: no blur filter, no animation. */
-.gradient-bg__layer {
+.hero-mesh {
   position: absolute;
-  inset: 0;
-  opacity: var(--bg-intensity, 0.6);
-  background:
-    radial-gradient(70% 45% at 90% -5%, var(--bg-primary), transparent 100%),
-    radial-gradient(60% 45% at -10% 38%, var(--bg-secondary), transparent 100%),
-    radial-gradient(80% 50% at 75% 105%, var(--bg-accent), transparent 100%);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 640px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: calc(0.4 + var(--bg-intensity, 0.6) * 0.7);
+}
+[data-theme='dark'] .hero-mesh {
+  opacity: calc(0.25 + var(--bg-intensity, 0.6) * 0.5);
 }
 
-[data-theme='dark'] .gradient-bg__layer {
-  opacity: calc(var(--bg-intensity, 0.6) * 0.5);
+/* Soft colour blobs. Transform-only animation: cheap, runs on the GPU. */
+.hero-mesh__orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.hero-mesh__orb--a {
+  width: 560px;
+  height: 560px;
+  top: -210px;
+  left: -110px;
+  background: radial-gradient(circle, var(--bg-primary) 0%, transparent 68%);
+  animation: orb-a 22s ease-in-out infinite alternate;
+}
+.hero-mesh__orb--b {
+  width: 620px;
+  height: 460px;
+  top: 40px;
+  right: -230px;
+  background: radial-gradient(ellipse, var(--bg-secondary) 0%, transparent 68%);
+  animation: orb-b 26s ease-in-out infinite alternate;
+}
+.hero-mesh__orb--c {
+  width: 380px;
+  height: 380px;
+  top: -90px;
+  right: 8%;
+  background: radial-gradient(circle, var(--bg-accent) 0%, transparent 68%);
+  animation: orb-c 18s ease-in-out infinite alternate;
+}
+.hero-mesh__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 300px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+@keyframes orb-a {
+  to { transform: translate3d(70px, 50px, 0) scale(1.12); }
+}
+@keyframes orb-b {
+  to { transform: translate3d(-90px, 40px, 0) scale(1.08); }
+}
+@keyframes orb-c {
+  to { transform: translate3d(-40px, 70px, 0) scale(0.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mesh__orb { animation: none; }
 }

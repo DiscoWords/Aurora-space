@@ -1,8 +1,8 @@
-const CACHE_NAME = 'aurora-cache-v2';
+const CACHE_NAME = 'aurora-cache-v4';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html', './icon.svg', './manifest.webmanifest']))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html', './icon.svg', './icon-192.png', './manifest.webmanifest']))
   );
   self.skipWaiting();
 });

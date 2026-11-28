@@ -1,14 +1,10 @@
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
-// Opacity + transform only (GPU-friendly). No blur filter, no exit-wait.
+// Opacity only: children run their own staggered entrance.
 export function PageTransition({ children }: { children: ReactNode }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
       {children}
     </motion.div>
   );

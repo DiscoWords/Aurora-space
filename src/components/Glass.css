@@ -52,10 +52,10 @@
   transform: scale(0.97);
 }
 .glass-button--primary {
-  background: linear-gradient(135deg, #ff8a5c, var(--accent));
-  color: white;
+  background: var(--ink);
+  color: var(--on-ink);
   border-color: transparent;
-  box-shadow: 0 8px 20px rgba(229, 83, 45, 0.28);
+  box-shadow: 0 8px 22px rgba(20, 8, 2, 0.22);
 }
 .glass-button--primary:hover {
   filter: brightness(1.08);
@@ -138,9 +138,9 @@
   min-height: 36px;
 }
 .glass-chip--selected {
-  background: var(--glass-2);
-  color: var(--color-text-primary);
-  border-color: var(--glass-border);
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: transparent;
 }
 .glass-chip__dot {
   width: 8px;

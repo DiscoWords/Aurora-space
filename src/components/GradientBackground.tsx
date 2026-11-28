@@ -4,7 +4,7 @@ import type { GradientPreset } from '@/types';
 import './GradientBackground.css';
 
 const PRESETS: Record<Exclude<GradientPreset, 'custom'>, { primary: string; secondary: string; accent: string }> = {
-  aurora: { primary: '#ff9a62', secondary: '#ff8fa3', accent: '#ffcfa3' },
+  aurora: { primary: '#ff5f1f', secondary: '#ff9d8a', accent: '#ffd3b3' },
   ocean: { primary: '#3f7ed1', secondary: '#5fd4d1', accent: '#a693ff' },
   sunset: { primary: '#ffb385', secondary: '#ff9ad1', accent: '#c3a6ff' },
   midnight: { primary: '#2a2f6b', secondary: '#4b3f9e', accent: '#8b6fd1' },
@@ -29,8 +29,11 @@ export function GradientBackground() {
   } as React.CSSProperties;
 
   return (
-    <div className="gradient-bg" style={style} aria-hidden="true">
-      <div className="gradient-bg__layer" />
+    <div className="hero-mesh" style={style} aria-hidden="true">
+      <i className="hero-mesh__orb hero-mesh__orb--a" />
+      <i className="hero-mesh__orb hero-mesh__orb--b" />
+      <i className="hero-mesh__orb hero-mesh__orb--c" />
+      <div className="hero-mesh__fade" />
     </div>
   );
 }

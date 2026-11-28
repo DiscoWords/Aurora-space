@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '@/store/useStore';
 import { GradientBackground } from './GradientBackground';
-import { DynamicIslandNav } from './DynamicIslandNav';
+import { TabBar } from './TabBar';
 import { PageTransition } from './PageTransition';
 import { useApplySettings } from '@/hooks/useApplySettings';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
@@ -35,6 +35,12 @@ export function AppShell() {
     }
   }, [startPage, location.pathname, navigate]);
 
+  useEffect(() => {
+    const open = () => setSearchOpen(true);
+    window.addEventListener('aurora:search', open);
+    return () => window.removeEventListener('aurora:search', open);
+  }, []);
+
   useKeyboardShortcuts({
     onSearch: () => setSearchOpen(true),
     onNewTask: () => setQuickTaskOpen(true),
@@ -49,9 +55,9 @@ export function AppShell() {
 
   return (
     <>
-      <GradientBackground />
       <div className="app-scroll">
-        <div className="container" style={{ paddingBottom: 140 }}>
+        <GradientBackground />
+        <div className="container" style={{ paddingBottom: 150, position: 'relative', zIndex: 1 }}>
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<PageTransition><HomePage onOpenSearch={() => setSearchOpen(true)} /></PageTransition>} />
               <Route path="/tasks" element={<PageTransition><TasksPage /></PageTransition>} />
@@ -66,7 +72,7 @@ export function AppShell() {
         </div>
       </div>
 
-      <DynamicIslandNav onOpenSearch={() => setSearchOpen(true)} />
+      <TabBar />
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       <TaskEditorSheet open={quickTaskOpen} onClose={() => setQuickTaskOpen(false)} />
       <ShortcutsSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />

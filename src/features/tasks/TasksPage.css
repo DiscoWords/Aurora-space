@@ -23,18 +23,17 @@
 }
 
 .task-section__label {
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-text-tertiary);
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--color-text-primary);
   margin-bottom: 10px;
   padding-left: 4px;
 }
 
 .task-section__card {
   border-radius: var(--radius-lg);
-  padding: 4px 14px;
+  padding: 2px 16px;
 }
 
 .task-section__toggle {

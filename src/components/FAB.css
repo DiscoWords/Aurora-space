@@ -1,7 +1,7 @@
 .fab {
   position: fixed;
   right: max(20px, env(safe-area-inset-right, 0px));
-  bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   width: 58px;
   height: 58px;
   border-radius: 50%;
@@ -9,9 +9,9 @@
   align-items: center;
   justify-content: center;
   color: white;
-  background: linear-gradient(140deg, #ff8a5c, var(--accent));
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 12px 28px rgba(229, 83, 45, 0.38);
+  background: var(--accent);
+  border: none;
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 45%, transparent);
   z-index: 300;
 }
 

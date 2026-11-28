@@ -9,6 +9,7 @@ import { FAB } from '@/components/FAB';
 import { useStore } from '@/store/useStore';
 import { categoryColorVar } from '@/lib/categoryColors';
 import { isOverdue, isDueToday, isDueTomorrow } from '@/lib/date';
+import { stagger } from '@/lib/ui';
 import type { Task } from '@/types';
 import './TasksPage.css';
 
@@ -135,8 +136,8 @@ export function TasksPage() {
         <div className="tasks-page__list">
           {sections
             .filter((s) => s.items.length > 0)
-            .map((section) => (
-              <div key={section.key} className="task-section">
+            .map((section, si) => (
+              <div key={section.key} className="task-section rise" style={stagger(si + 1)}>
                 <h3 className="task-section__label">{section.label}</h3>
                 <div className="glass glass--2 task-section__card">
                   <AnimatePresence initial={false}>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Clock, MoreHorizontal } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Clock, MoreHorizontal } from 'lucide-react';
 import type { Task } from '@/types';
 import { useStore } from '@/store/useStore';
 import { categoryColorVar, PRIORITY_COLOR_VAR } from '@/lib/categoryColors';
@@ -18,33 +18,43 @@ export function TaskItem({ task, onEdit }: { task: Task; onEdit: (task: Task) =>
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       exit={{ opacity: 0, height: 0, marginBottom: 0 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className="task-item"
     >
-      <button
+      <motion.button
         className={`task-item__check ${task.completed ? 'task-item__check--done' : ''}`}
-        style={{ borderColor: category ? categoryColorVar(category.color) : 'var(--glass-border)' }}
-        onClick={() => toggle(task.id)}
+        style={{ '--check': category ? categoryColorVar(category.color) : 'var(--accent)' } as React.CSSProperties}
+        onClick={() => {
+          if (!task.completed) navigator.vibrate?.(10);
+          toggle(task.id);
+        }}
+        whileTap={{ scale: 0.82 }}
         aria-label={task.completed ? 'Mark incomplete' : 'Mark complete'}
         aria-pressed={task.completed}
       >
-        <AnimatePresence>
-          {task.completed && (
-            <motion.span
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 22 }}
-              className="task-item__checkmark"
-            >
-              <Check size={13} strokeWidth={3} />
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </button>
+        <motion.span
+          className="task-item__fill"
+          initial={false}
+          animate={{ scale: task.completed ? 1 : 0 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+        />
+        <svg viewBox="0 0 24 24" className="task-item__tick" aria-hidden="true">
+          <motion.path
+            d="M5.5 12.5l4.2 4.2L18.5 8"
+            fill="none"
+            stroke="white"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={false}
+            animate={{ pathLength: task.completed ? 1 : 0, opacity: task.completed ? 1 : 0 }}
+            transition={{ duration: 0.28, delay: task.completed ? 0.08 : 0 }}
+          />
+        </svg>
+      </motion.button>
 
       <button className="task-item__body" onClick={() => onEdit(task)}>
         <span className={`task-item__title ${task.completed ? 'task-item__title--done' : ''}`}>{task.title}</span>

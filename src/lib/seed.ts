@@ -166,7 +166,7 @@ export function createInitialAppData(): AppData {
       greetingStyle: 'time-aware',
       theme: 'system',
       gradientPreset: 'aurora',
-      gradientColors: { primary: '#ff9a62', secondary: '#ff8fa3', accent: '#ffcfa3' },
+      gradientColors: { primary: '#ff5f1f', secondary: '#ff9d8a', accent: '#ffd3b3' },
       backgroundIntensity: 60,
       animationSpeed: 55,
       blurAmount: 60,
