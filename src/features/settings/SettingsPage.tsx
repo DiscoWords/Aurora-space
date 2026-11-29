@@ -8,6 +8,7 @@ import { useToast } from '@/components/Toast';
 import { exportAppData, readJsonFile, validateImportedData } from '@/lib/exportImport';
 import type { DateFormat, GradientPreset, StartPage, ThemeMode, Priority } from '@/types';
 import { categoryColorVar } from '@/lib/categoryColors';
+import { SyncSection } from './SyncSection';
 import './SettingsPage.css';
 
 const GRADIENT_PRESETS: { key: GradientPreset; label: string }[] = [
@@ -26,7 +27,7 @@ export function SettingsPage({ onShowShortcuts }: { onShowShortcuts: () => void 
   const resetAllData = useStore((s) => s.resetAllData);
   const replaceAllData = useStore((s) => s.replaceAllData);
   const mergeData = useStore((s) => s.mergeData);
-  const fullState = useStore((s) => ({ tasks: s.tasks, notes: s.notes, categories: s.categories, settings: s.settings, schemaVersion: s.schemaVersion }));
+  const fullState = useStore((s) => ({ tasks: s.tasks, notes: s.notes, categories: s.categories, settings: s.settings, schemaVersion: s.schemaVersion, deleted: s.deleted }));
   const { showToast } = useToast();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
@@ -199,6 +200,8 @@ export function SettingsPage({ onShowShortcuts }: { onShowShortcuts: () => void 
           </div>
         </div>
       </section>
+
+      <SyncSection />
 
       <section className="settings-section">
         <h3 className="settings-section__title">Data</h3>

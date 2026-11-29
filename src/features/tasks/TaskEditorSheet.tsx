@@ -7,13 +7,26 @@ import { useToast } from '@/components/Toast';
 import type { Priority, Recurrence, Subtask, Task } from '@/types';
 import { categoryColorVar, PRIORITY_COLOR_VAR, PRIORITY_LABEL } from '@/lib/categoryColors';
 import { createId } from '@/lib/id';
+import { firstMatchingDate } from '@/lib/recurrence';
 import './TaskEditorSheet.css';
+
+// Week shown Saturday-first; values are JS getDay() numbers (0 = Sunday)
+const WEEK_DAYS = [
+  { d: 6, label: 'Sat' },
+  { d: 0, label: 'Sun' },
+  { d: 1, label: 'Mon' },
+  { d: 2, label: 'Tue' },
+  { d: 3, label: 'Wed' },
+  { d: 4, label: 'Thu' },
+  { d: 5, label: 'Fri' },
+];
 
 const PRIORITIES: Priority[] = ['none', 'low', 'medium', 'high', 'urgent'];
 const RECURRENCES: { value: Recurrence; label: string }[] = [
   { value: 'none', label: 'Never' },
   { value: 'daily', label: 'Daily' },
   { value: 'weekly', label: 'Weekly' },
+  { value: 'weekdays', label: 'Specific days' },
   { value: 'monthly', label: 'Monthly' },
 ];
 
@@ -39,6 +52,7 @@ export function TaskEditorSheet({ open, onClose, task, defaultDate }: TaskEditor
   const [tagsInput, setTagsInput] = useState('');
   const [notes, setNotes] = useState('');
   const [recurrence, setRecurrence] = useState<Recurrence>('none');
+  const [repeatDays, setRepeatDays] = useState<number[]>([]);
   const [subtasks, setSubtasks] = useState<Subtask[]>([]);
   const [subtaskInput, setSubtaskInput] = useState('');
 
@@ -53,6 +67,7 @@ export function TaskEditorSheet({ open, onClose, task, defaultDate }: TaskEditor
         setTagsInput(task.tags.join(', '));
         setNotes(task.description);
         setRecurrence(task.recurrence);
+        setRepeatDays(task.repeatDays ?? []);
         setSubtasks(task.subtasks);
       } else {
         setTitle('');
@@ -63,6 +78,7 @@ export function TaskEditorSheet({ open, onClose, task, defaultDate }: TaskEditor
         setTagsInput('');
         setNotes('');
         setRecurrence('none');
+        setRepeatDays([]);
         setSubtasks([]);
       }
       setSubtaskInput('');
@@ -71,6 +87,10 @@ export function TaskEditorSheet({ open, onClose, task, defaultDate }: TaskEditor
 
   function handleSave() {
     if (!title.trim()) return;
+    if (recurrence === 'weekdays' && repeatDays.length === 0) {
+      showToast('Pick at least one day to repeat on');
+      return;
+    }
     const tags = tagsInput
       .split(',')
       .map((t) => t.trim())
@@ -79,12 +99,13 @@ export function TaskEditorSheet({ open, onClose, task, defaultDate }: TaskEditor
     const payload = {
       title: title.trim(),
       categoryId,
-      dueDate: dueDate || null,
+      dueDate: dueDate || (recurrence === 'weekdays' ? firstMatchingDate(repeatDays) : null),
       dueTime: dueTime || null,
       priority,
       tags,
       description: notes,
       recurrence,
+      repeatDays: recurrence === 'weekdays' ? repeatDays : [],
       subtasks,
     };
 
@@ -225,6 +246,19 @@ export function TaskEditorSheet({ open, onClose, task, defaultDate }: TaskEditor
               </button>
             ))}
           </div>
+          {recurrence === 'weekdays' && (
+            <div className="chip-row" style={{ marginTop: 10 }}>
+              {WEEK_DAYS.map(({ d, label }) => (
+                <button
+                  key={d}
+                  className={`glass-chip ${repeatDays.includes(d) ? 'glass-chip--selected' : ''}`}
+                  onClick={() => setRepeatDays((cur) => (cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d]))}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <GlassTextarea label="Notes" placeholder="Any extra detail" value={notes} onChange={(e) => setNotes(e.target.value)} />

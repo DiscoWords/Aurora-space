@@ -3,6 +3,7 @@ import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '@/store/useStore';
 import { GradientBackground } from './GradientBackground';
 import { TabBar } from './TabBar';
+import { startAutoSync } from '@/lib/sync';
 import { PageTransition } from './PageTransition';
 import { useApplySettings } from '@/hooks/useApplySettings';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
@@ -34,6 +35,10 @@ export function AppShell() {
       navigate(`/${startPage}`, { replace: true });
     }
   }, [startPage, location.pathname, navigate]);
+
+  useEffect(() => {
+    startAutoSync();
+  }, []);
 
   useEffect(() => {
     const open = () => setSearchOpen(true);

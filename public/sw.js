@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aurora-cache-v4';
+const CACHE_NAME = 'aurora-cache-v5';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

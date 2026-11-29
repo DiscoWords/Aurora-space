@@ -20,6 +20,7 @@ function migrate(data: any): AppData {
     notes: Array.isArray(data.notes) ? data.notes : [],
     categories: Array.isArray(data.categories) ? data.categories : [],
     settings: { ...createInitialAppData().settings, ...(data.settings ?? {}) },
+    deleted: data.deleted && typeof data.deleted === 'object' ? data.deleted : {},
   };
   return safe;
 }

@@ -3,8 +3,12 @@ import type { AppData, Category, Note, Priority, Settings, Subtask, Task } from 
 import { createId } from '@/lib/id';
 import { loadAppData, saveAppData, clearAppData } from '@/lib/storage';
 import { createInitialAppData } from '@/lib/seed';
+import { nextOccurrence } from '@/lib/recurrence';
+import type { SyncPayload } from '@/lib/syncMerge';
 
 interface StoreState extends AppData {
+  deleted: Record<string, string>;
+  applySynced: (p: SyncPayload) => void;
   // task actions
   addTask: (input: Partial<Task> & { title: string }) => Task;
   updateTask: (id: string, patch: Partial<Task>) => void;
@@ -39,14 +43,22 @@ interface StoreState extends AppData {
 }
 
 function persist(get: () => StoreState) {
-  const { tasks, notes, categories, settings, schemaVersion } = get();
-  saveAppData({ tasks, notes, categories, settings, schemaVersion });
+  const { tasks, notes, categories, settings, schemaVersion, deleted } = get();
+  saveAppData({ tasks, notes, categories, settings, schemaVersion, deleted });
 }
 
 const initial = loadAppData();
 
+const nowIso = () => new Date().toISOString();
+
 export const useStore = create<StoreState>((set, get) => ({
   ...initial,
+  deleted: initial.deleted ?? {},
+
+  applySynced: (p) => {
+    set(() => ({ tasks: p.tasks, notes: p.notes, categories: p.categories, deleted: p.deleted }));
+    persist(get);
+  },
 
   addTask: (input) => {
     const now = new Date().toISOString();
@@ -82,28 +94,55 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   toggleTaskCompleted: (id) => {
+    const target = get().tasks.find((t) => t.id === id);
+    if (!target) return;
+    const now = nowIso();
+    const completing = !target.completed;
+    let spawned: Task | null = null;
+
+    // Repeating task: completing it creates the next occurrence.
+    if (completing && target.recurrence !== 'none') {
+      const next = nextOccurrence(target);
+      if (next) {
+        const dup = get().tasks.some(
+          (t) => t.id !== id && !t.archived && !t.completed && t.title === target.title && t.recurrence === target.recurrence && t.dueDate === next
+        );
+        if (!dup) {
+          const maxOrder = get().tasks.reduce((m, t) => Math.max(m, t.order), -1);
+          spawned = {
+            ...target,
+            id: createId('task'),
+            createdAt: now,
+            updatedAt: now,
+            dueDate: next,
+            completed: false,
+            completedAt: null,
+            subtasks: target.subtasks.map((sub) => ({ ...sub, id: createId('sub'), completed: false })),
+            order: maxOrder + 1,
+          };
+        }
+      }
+    }
+
     set((s) => ({
-      tasks: s.tasks.map((t) =>
-        t.id === id
-          ? {
-              ...t,
-              completed: !t.completed,
-              completedAt: !t.completed ? new Date().toISOString() : null,
-              updatedAt: new Date().toISOString(),
-            }
-          : t
-      ),
+      tasks: [
+        ...s.tasks.map((t) => (t.id === id ? { ...t, completed: completing, completedAt: completing ? now : null, updatedAt: now } : t)),
+        ...(spawned ? [spawned] : []),
+      ],
     }));
     persist(get);
   },
 
   deleteTask: (id) => {
-    set((s) => ({ tasks: s.tasks.filter((t) => t.id !== id) }));
+    set((s) => ({ tasks: s.tasks.filter((t) => t.id !== id), deleted: { ...s.deleted, [id]: nowIso() } }));
     persist(get);
   },
 
   restoreTask: (task) => {
-    set((s) => ({ tasks: [...s.tasks, task] }));
+    set((s) => {
+      const { [task.id]: _gone, ...rest } = s.deleted;
+      return { tasks: [...s.tasks, { ...task, updatedAt: nowIso() }], deleted: rest };
+    });
     persist(get);
   },
 
@@ -111,7 +150,9 @@ export const useStore = create<StoreState>((set, get) => ({
     set((s) => {
       const map = new Map(orderedIds.map((id, i) => [id, i]));
       return {
-        tasks: s.tasks.map((t) => (map.has(t.id) ? { ...t, order: map.get(t.id)! } : t)),
+        tasks: s.tasks.map((t) =>
+          map.has(t.id) && t.order !== map.get(t.id)! ? { ...t, order: map.get(t.id)!, updatedAt: nowIso() } : t
+        ),
       };
     });
     persist(get);
@@ -120,7 +161,7 @@ export const useStore = create<StoreState>((set, get) => ({
   addSubtask: (taskId, title) => {
     const sub: Subtask = { id: createId('sub'), title, completed: false };
     set((s) => ({
-      tasks: s.tasks.map((t) => (t.id === taskId ? { ...t, subtasks: [...t.subtasks, sub] } : t)),
+      tasks: s.tasks.map((t) => (t.id === taskId ? { ...t, subtasks: [...t.subtasks, sub], updatedAt: nowIso() } : t)),
     }));
     persist(get);
   },
@@ -132,6 +173,7 @@ export const useStore = create<StoreState>((set, get) => ({
           ? {
               ...t,
               subtasks: t.subtasks.map((sub) => (sub.id === subtaskId ? { ...sub, completed: !sub.completed } : sub)),
+              updatedAt: nowIso(),
             }
           : t
       ),
@@ -141,7 +183,7 @@ export const useStore = create<StoreState>((set, get) => ({
 
   removeSubtask: (taskId, subtaskId) => {
     set((s) => ({
-      tasks: s.tasks.map((t) => (t.id === taskId ? { ...t, subtasks: t.subtasks.filter((sub) => sub.id !== subtaskId) } : t)),
+      tasks: s.tasks.map((t) => (t.id === taskId ? { ...t, subtasks: t.subtasks.filter((sub) => sub.id !== subtaskId), updatedAt: nowIso() } : t)),
     }));
     persist(get);
   },
@@ -173,12 +215,15 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   deleteNote: (id) => {
-    set((s) => ({ notes: s.notes.filter((n) => n.id !== id) }));
+    set((s) => ({ notes: s.notes.filter((n) => n.id !== id), deleted: { ...s.deleted, [id]: nowIso() } }));
     persist(get);
   },
 
   restoreNote: (note) => {
-    set((s) => ({ notes: [note, ...s.notes] }));
+    set((s) => {
+      const { [note.id]: _gone, ...rest } = s.deleted;
+      return { notes: [{ ...note, updatedAt: nowIso() }, ...s.notes], deleted: rest };
+    });
     persist(get);
   },
 
@@ -199,6 +244,7 @@ export const useStore = create<StoreState>((set, get) => ({
       color: input.color ?? 'blue',
       icon: input.icon ?? 'Circle',
       createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
       order: maxOrder + 1,
       archived: false,
     };
@@ -208,15 +254,16 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   updateCategory: (id, patch) => {
-    set((s) => ({ categories: s.categories.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
+    set((s) => ({ categories: s.categories.map((c) => (c.id === id ? { ...c, ...patch, updatedAt: nowIso() } : c)) }));
     persist(get);
   },
 
   deleteCategory: (id) => {
     set((s) => ({
       categories: s.categories.filter((c) => c.id !== id),
-      tasks: s.tasks.map((t) => (t.categoryId === id ? { ...t, categoryId: null } : t)),
-      notes: s.notes.map((n) => (n.categoryId === id ? { ...n, categoryId: null } : n)),
+      tasks: s.tasks.map((t) => (t.categoryId === id ? { ...t, categoryId: null, updatedAt: nowIso() } : t)),
+      notes: s.notes.map((n) => (n.categoryId === id ? { ...n, categoryId: null, updatedAt: nowIso() } : n)),
+      deleted: { ...s.deleted, [id]: nowIso() },
     }));
     persist(get);
   },
@@ -224,7 +271,7 @@ export const useStore = create<StoreState>((set, get) => ({
   reorderCategories: (orderedIds) => {
     set((s) => {
       const map = new Map(orderedIds.map((id, i) => [id, i]));
-      return { categories: s.categories.map((c) => (map.has(c.id) ? { ...c, order: map.get(c.id)! } : c)) };
+      return { categories: s.categories.map((c) => (map.has(c.id) && c.order !== map.get(c.id)! ? { ...c, order: map.get(c.id)!, updatedAt: nowIso() } : c)) };
     });
     persist(get);
   },
@@ -235,7 +282,7 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   replaceAllData: (data) => {
-    set(() => ({ ...data }));
+    set((s) => ({ ...data, deleted: { ...s.deleted, ...(data.deleted ?? {}) } }));
     persist(get);
   },
 
@@ -250,7 +297,13 @@ export const useStore = create<StoreState>((set, get) => ({
 
   resetAllData: () => {
     clearAppData();
-    set(() => ({ ...createInitialAppData() }));
+    set((s) => {
+      // tombstone everything that existed so a connected sync doesn't bring it back
+      const deleted = { ...s.deleted };
+      const t = nowIso();
+      for (const x of [...s.tasks, ...s.notes, ...s.categories]) deleted[x.id] = t;
+      return { ...createInitialAppData(), deleted };
+    });
     persist(get);
   },
 }));

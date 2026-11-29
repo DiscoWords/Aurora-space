@@ -1,6 +1,6 @@
 export type Priority = 'none' | 'low' | 'medium' | 'high' | 'urgent';
 
-export type Recurrence = 'none' | 'daily' | 'weekly' | 'monthly';
+export type Recurrence = 'none' | 'daily' | 'weekly' | 'weekdays' | 'monthly';
 
 export interface Subtask {
   id: string;
@@ -23,6 +23,7 @@ export interface Task {
   tags: string[];
   subtasks: Subtask[];
   recurrence: Recurrence;
+  repeatDays?: number[]; // 0 = Sunday ... 6 = Saturday, used when recurrence = 'weekdays'
   archived: boolean;
   order: number;
 }
@@ -46,6 +47,7 @@ export interface Category {
   color: string; // token key, e.g. 'blue'
   icon: string; // lucide icon name
   createdAt: string;
+  updatedAt?: string;
   order: number;
   archived: boolean;
 }
@@ -86,4 +88,5 @@ export interface AppData {
   notes: Note[];
   categories: Category[];
   settings: Settings;
+  deleted?: Record<string, string>; // id -> deletion time (for sync)
 }

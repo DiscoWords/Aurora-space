@@ -11,6 +11,8 @@ export function useApplySettings() {
   useEffect(() => {
     const isDark = settings.theme === 'dark' || (settings.theme === 'system' && systemDark);
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    // status bar / browser chrome colour follows the app theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0e0b0a' : '#f6f4f0');
   }, [settings.theme, systemDark]);
 
   useEffect(() => {
