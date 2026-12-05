@@ -1,0 +1,22 @@
+.fab {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right, 0px));
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: var(--accent);
+  border: none;
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 45%, transparent);
+  z-index: 300;
+}
+
+@media (min-width: 1024px) {
+  .fab {
+    right: calc(50% - 430px + 20px);
+  }
+}
