@@ -93,7 +93,10 @@ export function RadioPage() {
         <div className="radio__meta">
           <h2 className="radio__title">{station.name}</h2>
           <p className="radio__tagline">{station.tagline}</p>
-          <p className={`radio__status radio__status--${status}`}>{STATUS_TEXT[status]}</p>
+          <p className={`radio__status radio__status--${status}`}>
+            {STATUS_TEXT[status]}
+            {status === 'error' && ` (${new URL(station.urls[0]).host})`}
+          </p>
         </div>
 
         <div className="radio__controls">
