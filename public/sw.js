@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aurora-cache-v5';
+const CACHE_NAME = 'aurora-cache-v6';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -19,6 +19,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // Never touch other origins (radio streams, GitHub API) or range requests
+  if (new URL(req.url).origin !== self.location.origin || req.headers.has('range')) return;
 
   // Pages: network-first so new deploys show up; fall back to cache offline.
   if (req.mode === 'navigate') {

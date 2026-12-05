@@ -18,6 +18,8 @@ import { SettingsPage } from '@/features/settings/SettingsPage';
 import { SearchOverlay } from '@/features/search/SearchOverlay';
 import { TaskEditorSheet } from '@/features/tasks/TaskEditorSheet';
 import { ShortcutsSheet } from './ShortcutsSheet';
+import { RadioPage } from '@/features/radio/RadioPage';
+import { MiniPlayer } from '@/features/radio/MiniPlayer';
 
 export function AppShell() {
   useApplySettings();
@@ -71,12 +73,14 @@ export function AppShell() {
               <Route path="/planner" element={<PageTransition><PlannerPage /></PageTransition>} />
               <Route path="/categories" element={<PageTransition><CategoriesPage /></PageTransition>} />
               <Route path="/categories/:id" element={<PageTransition><CategoryDetailPage /></PageTransition>} />
+              <Route path="/radio" element={<PageTransition><RadioPage /></PageTransition>} />
               <Route path="/settings" element={<PageTransition><SettingsPage onShowShortcuts={() => setShortcutsOpen(true)} /></PageTransition>} />
               <Route path="*" element={<PageTransition><HomePage onOpenSearch={() => setSearchOpen(true)} /></PageTransition>} />
             </Routes>
         </div>
       </div>
 
+      <MiniPlayer />
       <TabBar />
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       <TaskEditorSheet open={quickTaskOpen} onClose={() => setQuickTaskOpen(false)} />

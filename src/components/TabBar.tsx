@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Home, CheckCircle2, NotebookPen, CalendarDays, SlidersHorizontal } from 'lucide-react';
+import { Home, CheckCircle2, NotebookPen, CalendarDays, Radio, SlidersHorizontal } from 'lucide-react';
 import './TabBar.css';
 
 const TABS = [
@@ -9,6 +9,7 @@ const TABS = [
   { path: '/tasks', label: 'Tasks', icon: CheckCircle2 },
   { path: '/notes', label: 'Notes', icon: NotebookPen },
   { path: '/planner', label: 'Planner', icon: CalendarDays },
+  { path: '/radio', label: 'Radio', icon: Radio },
   { path: '/settings', label: 'You', icon: SlidersHorizontal },
 ];
 

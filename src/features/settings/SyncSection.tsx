@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { Cloud, RefreshCw, Unlink } from 'lucide-react';
 import { GlassButton, GlassInput } from '@/components/Glass';
 import { adopt, connect, disconnect, syncNow, useSyncStatus } from '@/lib/sync';
+import { useStore } from '@/store/useStore';
 
 export function SyncSection() {
   const { state, lastSync, error } = useSyncStatus();
+  const counts = useStore((s) => `${s.tasks.length} tasks · ${s.notes.length} notes · ${s.categories.length} areas`);
   const [token, setToken] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -55,6 +57,7 @@ export function SyncSection() {
         {connected ? (
           <>
             <p style={{ fontSize: 14, color: state === 'error' ? 'var(--danger)' : 'var(--color-text-secondary)' }}>{statusText}</p>
+            <p style={{ fontSize: 13, color: 'var(--color-text-tertiary)' }}>On this device: {counts}</p>
             <GlassButton onClick={() => void syncNow()} disabled={state === 'syncing'}>
               <RefreshCw size={16} /> Sync now
             </GlassButton>

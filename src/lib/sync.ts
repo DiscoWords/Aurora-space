@@ -39,16 +39,20 @@ export const useSyncStatus = create<SyncStatus>((set) => ({
 }));
 
 async function gh(token: string, path: string, init: RequestInit = {}) {
-  const res = await fetch(API + path, {
-    ...init,
-    cache: 'no-store',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      ...(init.body ? { 'Content-Type': 'application/json' } : {}),
-    },
-  });
+  let res: Response;
+  try {
+    res = await fetch(API + path, {
+      ...init,
+      cache: 'no-store',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        ...(init.body ? { 'Content-Type': 'application/json' } : {}),
+      },
+    });
+  } catch {
+    throw new Error('Could not reach GitHub. Check your internet connection, or turn off any VPN / ad-blocker for api.github.com.');
+  }
   if (res.status === 401) throw new Error('GitHub rejected the token. Check that it is correct and not expired.');
   if (res.status === 403 || res.status === 429) throw new Error('GitHub is limiting requests right now. Try again in a minute.');
   if (!res.ok) throw new Error(`GitHub error (${res.status}).`);
